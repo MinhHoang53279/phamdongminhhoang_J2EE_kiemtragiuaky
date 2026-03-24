@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Clinic Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&family=Domine:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1b2946;
+            --muted: #586c91;
+            --line: #d4def1;
+            --brand: #0f61df;
+            --panel: #ffffff;
+            --bg: #f4f8ff;
+            --error-bg: #fff0f0;
+            --error-ink: #a03a3a;
+            --success-bg: #e8fbf0;
+            --success-ink: #19764d;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: "Urbanist", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 14% 8%, #d7e6ff 0%, transparent 37%),
+                    radial-gradient(circle at 88% 12%, #d5f7f2 0%, transparent 35%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 18px;
+        }
+
+        .card {
+            width: min(430px, 100%);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 18px 42px rgba(18, 37, 72, 0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Domine", Georgia, serif;
+            color: #122955;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+        }
+
+        p {
+            margin: 8px 0 18px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #415a83;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #c7d4ee;
+            border-radius: 10px;
+            background: #fcfdff;
+            color: #1c3159;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+
+        .msg {
+            padding: 9px 11px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .msg.error {
+            background: var(--error-bg);
+            color: var(--error-ink);
+            border-color: #f2cdcd;
+        }
+
+        .msg.success {
+            background: var(--success-bg);
+            color: var(--success-ink);
+            border-color: #bcebd6;
+        }
+
+        button {
+            width: 100%;
+            border: 1px solid #0f53c1;
+            border-radius: 10px;
+            background: var(--brand);
+            color: #ffffff;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .oauth-separator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0 12px;
+            color: #6a7ea5;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .oauth-separator::before,
+        .oauth-separator::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #d5dff2;
+        }
+
+        .google-btn {
+            width: 100%;
+            border: 1px solid #c9d7f3;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #1f3f79;
+            padding: 10px 12px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(18, 37, 72, 0.12);
+        }
+
+        .google-mark {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #4285f4;
+            border-right-color: #34a853;
+            border-bottom-color: #fbbc05;
+            border-left-color: #ea4335;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #2454a2;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+<main class="card">
+    <h1>Dang nhap</h1>
+    <p>Su dung username va password de truy cap he thong.</p>
+
+    <div class="msg error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="msg success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required>
+
+        <button type="submit">Dang nhap</button>
+    </form>
+
+    <p class="oauth-separator">hoac</p>
+    <a class="google-btn" th:href="@{/oauth2/authorization/google}">
+        <span class="google-mark" aria-hidden="true"></span>
+        Dang nhap voi Google
+    </a>
+
+    <section class="links">
+        <a th:href="@{/register}">Chua co tai khoan? Dang ky</a>
+        <a th:href="@{/home}">Ve Home</a>
+    </section>
+</main>
+</body>
+</html>

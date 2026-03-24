@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Clinic Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f9ff;
+            --ink: #1a2a49;
+            --muted: #5b6f95;
+            --line: #d5e0f3;
+            --panel: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 8% 12%, #dce9ff 0%, transparent 36%),
+                    radial-gradient(circle at 90% 8%, #d7f7f1 0%, transparent 30%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 34px 16px;
+        }
+
+        .wrapper {
+            width: min(980px, 100%);
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(18, 37, 72, 0.11);
+            padding: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            color: #122955;
+        }
+
+        p {
+            margin: 8px 0 20px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .item {
+            border: 1px solid #d4def1;
+            border-radius: 14px;
+            padding: 14px;
+            background: #f9fbff;
+        }
+
+        .item h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            color: #1a3667;
+        }
+
+        .item p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            margin-top: 18px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            color: #ffffff;
+            background: #125bd3;
+            border: 1px solid #104fad;
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 860px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="wrapper">
+    <h1>Trang /courses</h1>
+    <p>Trang nay mo cho tat ca nguoi dung theo yeu cau cau 4.</p>
+
+    <section class="grid">
+        <article class="item">
+            <h3>Suc khoe tim mach</h3>
+            <p>Huong dan nhan biet som cac dau hieu nguy co.</p>
+        </article>
+        <article class="item">
+            <h3>Dinh duong khoa hoc</h3>
+            <p>Che do an can bang cho tung do tuoi.</p>
+        </article>
+        <article class="item">
+            <h3>Cham soc tre em</h3>
+            <p>Kien thuc co ban khi theo doi suc khoe cua be.</p>
+        </article>
+    </section>
+
+    <section class="actions">
+        <a th:href="@{/home}">Ve Home</a>
+    </section>
+</main>
+</body>
+</html>

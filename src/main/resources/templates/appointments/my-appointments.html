@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | Clinic Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f9ff;
+            --ink: #1b2a47;
+            --muted: #5b6f95;
+            --line: #d5e0f3;
+            --panel: #ffffff;
+            --success-bg: #e8fbf0;
+            --success-ink: #17744b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 8% 12%, #dce9ff 0%, transparent 36%),
+                    radial-gradient(circle at 90% 8%, #d7f7f1 0%, transparent 30%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 34px 16px;
+        }
+
+        .wrapper {
+            width: min(980px, 100%);
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(18, 37, 72, 0.11);
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            color: #122955;
+        }
+
+        .header a {
+            text-decoration: none;
+            border: 1px solid #c7d7f4;
+            background: #edf4ff;
+            color: #1b4488;
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .desc {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .msg {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #bcecd5;
+            background: var(--success-bg);
+            color: var(--success-ink);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .empty {
+            border: 1px dashed #c6d7f2;
+            border-radius: 12px;
+            background: #f9fbff;
+            color: #5d7297;
+            text-align: center;
+            font-weight: 600;
+            padding: 28px;
+        }
+
+        .list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 86px 1fr;
+            gap: 12px;
+            border: 1px solid #d5e0f3;
+            border-radius: 13px;
+            padding: 12px;
+            background: #f9fbff;
+        }
+
+        .item img {
+            width: 86px;
+            height: 86px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid #cfdbf1;
+        }
+
+        .item h3 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            color: #143062;
+        }
+
+        .meta {
+            margin: 0;
+            display: grid;
+            grid-template-columns: 118px 1fr;
+            row-gap: 5px;
+            column-gap: 8px;
+        }
+
+        .meta dt {
+            margin: 0;
+            color: #596f94;
+            font-size: 0.87rem;
+            font-weight: 700;
+        }
+
+        .meta dd {
+            margin: 0;
+            color: #223a67;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .item {
+                grid-template-columns: 72px 1fr;
+            }
+
+            .item img {
+                width: 72px;
+                height: 72px;
+            }
+
+            .meta {
+                grid-template-columns: 92px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="wrapper">
+    <section class="header">
+        <h1>My Appointments</h1>
+        <a th:href="@{/home}">Ve Home</a>
+    </section>
+    <p class="desc">Danh sach lich kham cua benh nhan dang dang nhap.</p>
+
+    <div class="msg" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <section th:if="${#lists.isEmpty(appointments)}" class="empty">
+        Ban chua co lich kham nao.
+    </section>
+
+    <section class="list" th:if="${!#lists.isEmpty(appointments)}">
+        <article class="item" th:each="item : ${appointments}">
+            <img th:src="${item.doctorImage}" th:alt="${item.doctorName}">
+            <div>
+                <h3 th:text="${item.doctorName}"></h3>
+                <dl class="meta">
+                    <dt>Ngay kham:</dt>
+                    <dd th:text="${#temporals.format(item.appointmentDate, 'dd-MM-yyyy')}"></dd>
+                    <dt>Khoa:</dt>
+                    <dd th:text="${item.departmentName}"></dd>
+                </dl>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

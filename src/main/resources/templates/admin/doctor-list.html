@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Doctor CRUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f8ff;
+            --ink: #1b2946;
+            --muted: #5f7092;
+            --line: #d4dff2;
+            --panel: #ffffff;
+            --success-bg: #e8fbf1;
+            --success-ink: #19704b;
+            --error-bg: #fff1f1;
+            --error-ink: #9d3535;
+            --brand: #125bd3;
+            --brand-2: #0f4cb2;
+            --danger: #dc4f59;
+            --danger-2: #be3641;
+            --shadow: 0 18px 40px rgba(17, 39, 79, 0.11);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 10% 8%, #d9e8ff 0%, transparent 36%),
+                    radial-gradient(circle at 92% 14%, #dcf7f3 0%, transparent 30%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 34px 16px;
+        }
+
+        .wrapper {
+            width: min(1150px, 100%);
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .title-group h1 {
+            margin: 0 0 5px;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(1.9rem, 3vw, 2.35rem);
+            color: #11254d;
+        }
+
+        .title-group p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            text-decoration: none;
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20, 40, 80, 0.14);
+        }
+
+        .button.primary {
+            background: var(--brand);
+            border-color: var(--brand-2);
+            color: #ffffff;
+        }
+
+        .button.ghost {
+            background: #edf3ff;
+            border-color: #c8d7f6;
+            color: #1a3f84;
+        }
+
+        .flash {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border: 1px solid transparent;
+        }
+
+        .flash.success {
+            background: var(--success-bg);
+            color: var(--success-ink);
+            border-color: #bcebd6;
+        }
+
+        .flash.error {
+            background: var(--error-bg);
+            color: var(--error-ink);
+            border-color: #f4c8c8;
+        }
+
+        .empty {
+            margin-top: 10px;
+            padding: 30px;
+            border: 1px dashed #bfd0ee;
+            background: #f9fbff;
+            border-radius: 14px;
+            text-align: center;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .table-wrap {
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #52688e;
+            font-weight: 700;
+        }
+
+        td {
+            font-size: 0.95rem;
+            color: #1d2f53;
+            font-weight: 500;
+        }
+
+        .doctor-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 220px;
+        }
+
+        .doctor-cell img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid #d5e0f5;
+            background: #f2f7ff;
+        }
+
+        .doctor-name {
+            font-weight: 700;
+            color: #132a52;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 180px;
+        }
+
+        .actions a,
+        .actions button {
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            transition: transform 0.2s ease;
+        }
+
+        .actions a:hover,
+        .actions button:hover {
+            transform: translateY(-1px);
+        }
+
+        .actions .edit {
+            background: #e9f2ff;
+            color: #1f4f98;
+            border-color: #bfd5f7;
+        }
+
+        .actions .delete {
+            background: #ffecef;
+            color: #a3303d;
+            border-color: #f1c2c9;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        @media (max-width: 760px) {
+            .wrapper {
+                padding: 18px 14px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="wrapper">
+    <section class="header">
+        <div class="title-group">
+            <h1>Doctor Management</h1>
+            <p>CRUD bac si danh cho ADMIN: create, update, delete.</p>
+        </div>
+        <div class="header-actions">
+            <a class="button ghost" th:href="@{/home}">Back to Home</a>
+            <a class="button primary" th:href="@{/admin/doctors/new}">Create Doctor</a>
+        </div>
+    </section>
+
+    <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="flash error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <section class="empty" th:if="${#lists.isEmpty(doctors)}">
+        Chua co bac si nao. Bam "Create Doctor" de them moi.
+    </section>
+
+    <section class="table-wrap" th:if="${!#lists.isEmpty(doctors)}">
+        <table>
+            <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Specialty</th>
+                <th>Department</th>
+                <th style="width: 200px;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="doctor : ${doctors}">
+                <td>
+                    <div class="doctor-cell">
+                        <img th:src="${doctor.image}" th:alt="${doctor.name}">
+                        <span class="doctor-name" th:text="${doctor.name}"></span>
+                    </div>
+                </td>
+                <td th:text="${doctor.specialty}"></td>
+                <td th:text="${doctor.department}"></td>
+                <td>
+                    <div class="actions">
+                        <a class="edit" th:href="@{/admin/doctors/{id}/edit(id=${doctor.id})}">Update</a>
+                        <form th:action="@{/admin/doctors/{id}/delete(id=${doctor.id})}" method="post" onsubmit="return confirm('Ban chac chan muon xoa bac si nay?');">
+                            <button class="delete" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

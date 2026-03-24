@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | Admin'">Doctor Form | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f8ff;
+            --ink: #1b2946;
+            --muted: #5f7092;
+            --line: #d4dff2;
+            --panel: #ffffff;
+            --brand: #125bd3;
+            --brand-2: #0f4cb2;
+            --warn-bg: #fff2f2;
+            --warn-ink: #a53a3a;
+            --shadow: 0 20px 42px rgba(18, 37, 72, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 8% 8%, #d7e7ff 0%, transparent 38%),
+                    radial-gradient(circle at 95% 10%, #d5f8f2 0%, transparent 30%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 34px 16px;
+        }
+
+        .wrapper {
+            width: min(760px, 100%);
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+            color: #142b56;
+        }
+
+        .subtitle {
+            margin: 8px 0 22px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .error {
+            margin-bottom: 16px;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1px solid #f3c8c8;
+            background: var(--warn-bg);
+            color: var(--warn-ink);
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #425b84;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: 1px solid #c7d5f0;
+            background: #fcfdff;
+            color: #1f3053;
+            border-radius: 11px;
+            font-size: 0.95rem;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #4882eb;
+            box-shadow: 0 0 0 3px rgba(72, 130, 235, 0.15);
+        }
+
+        .image-preview {
+            margin-top: 8px;
+            width: 92px;
+            height: 92px;
+            border-radius: 14px;
+            border: 1px solid #c8d7f4;
+            background: #f3f8ff;
+            object-fit: cover;
+        }
+
+        .image-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pick-file-btn {
+            border: 1px solid #bfd0f2;
+            background: #edf4ff;
+            color: #1d4a95;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease;
+        }
+
+        .pick-file-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .file-note {
+            margin: 6px 0 0;
+            color: #57709b;
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn {
+            border-radius: 11px;
+            padding: 10px 15px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(19, 44, 91, 0.14);
+        }
+
+        .btn.primary {
+            background: var(--brand);
+            border-color: var(--brand-2);
+            color: #ffffff;
+        }
+
+        .btn.ghost {
+            background: #edf3ff;
+            border-color: #c7d8f6;
+            color: #194184;
+        }
+
+        @media (max-width: 620px) {
+            .wrapper {
+                padding: 18px 14px;
+                border-radius: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="wrapper">
+    <h1 th:text="${pageTitle}">Doctor Form</h1>
+    <p class="subtitle">Nhap thong tin bac si va luu vao he thong.</p>
+
+    <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="${formAction}" th:object="${doctorForm}" method="post" enctype="multipart/form-data">
+        <section class="form-grid">
+            <div>
+                <label for="name">Doctor Name</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="Vi du: BS Nguyen Van A" required>
+            </div>
+
+            <div>
+                <label for="specialty">Specialty</label>
+                <input id="specialty" type="text" th:field="*{specialty}" placeholder="Vi du: Noi tong quat" required>
+            </div>
+
+            <div>
+                <label for="departmentId">Department</label>
+                <select id="departmentId" th:field="*{departmentId}" required>
+                    <option value="">-- Chon khoa --</option>
+                    <option th:each="department : ${departments}"
+                            th:value="${department.id}"
+                            th:text="${department.name}"></option>
+                </select>
+            </div>
+
+            <div>
+                <label for="imageInput">Image URL</label>
+                <div class="image-row">
+                    <input id="imageInput" type="text" th:field="*{image}" placeholder="/images/doctor-1.svg hoac URL hinh anh">
+                    <button id="pickFileBtn" class="pick-file-btn" type="button">Chon file</button>
+                </div>
+                <input id="imageFileInput" type="file" name="imageFile" accept="image/*" hidden>
+                <p class="file-note" id="fileNote">Chua chon file. Neu chon file, he thong uu tien file upload.</p>
+                <img id="imagePreview"
+                     class="image-preview"
+                     th:src="${#strings.isEmpty(doctorForm.image) ? '/images/doctor-1.svg' : doctorForm.image}"
+                     alt="Doctor preview">
+            </div>
+        </section>
+
+        <section class="actions">
+            <button class="btn primary" type="submit" th:text="${submitText}">Save</button>
+            <a class="btn ghost" th:href="@{/admin/doctors}">Cancel</a>
+        </section>
+    </form>
+</main>
+
+<script>
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const pickFileBtn = document.getElementById('pickFileBtn');
+    const imageFileInput = document.getElementById('imageFileInput');
+    const fileNote = document.getElementById('fileNote');
+    const defaultImage = '/images/doctor-1.svg';
+    let previewBlobUrl = null;
+
+    if (imageInput && imagePreview) {
+        const renderFromUrl = () => {
+            const value = imageInput.value.trim();
+            imagePreview.src = value === '' ? defaultImage : value;
+        };
+
+        imageInput.addEventListener('input', () => {
+            if (imageFileInput && imageFileInput.files && imageFileInput.files.length > 0) {
+                return;
+            }
+            renderFromUrl();
+        });
+
+        if (pickFileBtn && imageFileInput) {
+            pickFileBtn.addEventListener('click', () => {
+                imageFileInput.click();
+            });
+
+            imageFileInput.addEventListener('change', () => {
+                const file = imageFileInput.files && imageFileInput.files[0];
+
+                if (previewBlobUrl) {
+                    URL.revokeObjectURL(previewBlobUrl);
+                    previewBlobUrl = null;
+                }
+
+                if (!file) {
+                    if (fileNote) {
+                        fileNote.textContent = 'Chua chon file. Neu chon file, he thong uu tien file upload.';
+                    }
+                    renderFromUrl();
+                    return;
+                }
+
+                previewBlobUrl = URL.createObjectURL(file);
+                imagePreview.src = previewBlobUrl;
+                if (fileNote) {
+                    fileNote.textContent = 'Da chon: ' + file.name;
+                }
+            });
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (previewBlobUrl) {
+                URL.revokeObjectURL(previewBlobUrl);
+            }
+        });
+    }
+</script>
+</body>
+</html>

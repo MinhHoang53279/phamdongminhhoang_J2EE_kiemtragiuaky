@@ -1,0 +1,25 @@
+# Maven / Spring Boot
+target/
+*.log
+logs/
+
+# Runtime uploads
+uploads/
+
+# OAuth / local secrets
+client_secret_*.json
+.env
+.env.*
+
+# IDE files (Eclipse/STS/IntelliJ/VSCode)
+.classpath
+.project
+.settings/
+.factorypath
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

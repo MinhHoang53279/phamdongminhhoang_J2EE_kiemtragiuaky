@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Doctor">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffc996"/>
+      <stop offset="1" stop-color="#ff7f50"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="24" fill="url(#bg)"/>
+  <circle cx="120" cy="88" r="38" fill="#fde5d5"/>
+  <path d="M52 206c8-38 38-62 68-62s60 24 68 62" fill="#ffffff"/>
+  <path d="M91 168h58l-29 28z" fill="#ff7f50"/>
+  <text x="120" y="34" text-anchor="middle" font-size="24" font-family="Arial, sans-serif" fill="#ffffff" font-weight="700">DR</text>
+</svg>

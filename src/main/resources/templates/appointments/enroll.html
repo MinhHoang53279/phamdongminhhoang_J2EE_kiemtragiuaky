@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dat lich kham | Clinic Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f9ff;
+            --ink: #1b2a47;
+            --muted: #5b6f95;
+            --line: #d5e0f3;
+            --panel: #ffffff;
+            --error-bg: #fff0f0;
+            --error-ink: #a33a3a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 8% 12%, #dce9ff 0%, transparent 36%),
+                    radial-gradient(circle at 90% 8%, #d7f7f1 0%, transparent 30%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 34px 16px;
+        }
+
+        .wrapper {
+            width: min(760px, 100%);
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(18, 37, 72, 0.11);
+            padding: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            color: #122955;
+        }
+
+        .subtitle {
+            margin: 7px 0 18px;
+            color: var(--muted);
+        }
+
+        .doctor {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 12px;
+            align-items: center;
+            border: 1px solid #d5e0f3;
+            border-radius: 14px;
+            background: #f9fbff;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .doctor img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #cfdbf1;
+        }
+
+        .doctor h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            color: #143062;
+        }
+
+        .doctor p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            color: #2b4677;
+        }
+
+        .error {
+            margin-bottom: 12px;
+            padding: 9px 11px;
+            border-radius: 9px;
+            border: 1px solid #f2cdcd;
+            background: var(--error-bg);
+            color: var(--error-ink);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #425b84;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            border: 1px solid #c8d6ef;
+            border-radius: 10px;
+            background: #fcfdff;
+            color: #1a2f55;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            margin-bottom: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .actions button,
+        .actions a {
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .actions button {
+            background: #198766;
+            border-color: #166f54;
+            color: #ffffff;
+        }
+
+        .actions a {
+            background: #edf4ff;
+            border-color: #c7d7f4;
+            color: #1b4488;
+        }
+    </style>
+</head>
+<body>
+<main class="wrapper">
+    <h1>Dat lich kham</h1>
+    <p class="subtitle">Chi PATIENT moi co quyen dang ky lich kham.</p>
+
+    <section class="doctor">
+        <img th:src="${doctor.image}" th:alt="${doctor.name}">
+        <div>
+            <h3 th:text="${doctor.name}"></h3>
+            <p>Chuyen khoa: <strong th:text="${doctor.specialty}"></strong></p>
+            <p>Khoa: <strong th:text="${doctor.department}"></strong></p>
+        </div>
+    </section>
+
+    <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/enroll/doctors/{doctorId}(doctorId=${doctor.id})}" th:object="${appointmentForm}" method="post">
+        <label for="appointmentDate">Ngay kham</label>
+        <input id="appointmentDate" type="date" th:field="*{appointmentDate}" th:attr="min=${minDate}" required>
+
+        <section class="actions">
+            <button type="submit">Xac nhan dat lich</button>
+            <a th:href="@{/home}">Quay lai Home</a>
+        </section>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Clinic Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&family=Domine:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1b2946;
+            --muted: #586c91;
+            --line: #d4def1;
+            --brand: #0f61df;
+            --panel: #ffffff;
+            --bg: #f4f8ff;
+            --error-bg: #fff0f0;
+            --error-ink: #a03a3a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: "Urbanist", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 12% 8%, #d7e6ff 0%, transparent 37%),
+                    radial-gradient(circle at 90% 10%, #d7f8ef 0%, transparent 34%),
+                    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            padding: 18px;
+        }
+
+        .card {
+            width: min(470px, 100%);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 18px 42px rgba(18, 37, 72, 0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Domine", Georgia, serif;
+            color: #122955;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+        }
+
+        p {
+            margin: 8px 0 18px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #415a83;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #c7d4ee;
+            border-radius: 10px;
+            background: #fcfdff;
+            color: #1c3159;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+
+        .msg {
+            padding: 9px 11px;
+            border-radius: 9px;
+            border: 1px solid #f2cdcd;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            background: var(--error-bg);
+            color: var(--error-ink);
+        }
+
+        button {
+            width: 100%;
+            border: 1px solid #0f53c1;
+            border-radius: 10px;
+            background: var(--brand);
+            color: #ffffff;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #2454a2;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+<main class="card">
+    <h1>Dang ky tai khoan</h1>
+    <p>Nhap thong tin de tao tai khoan moi.</p>
+
+    <div class="msg" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+        <label for="username">Username</label>
+        <input id="username" type="text" th:field="*{username}" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" required>
+
+        <button type="submit">Dang ky</button>
+    </form>
+
+    <section class="links">
+        <a th:href="@{/login}">Da co tai khoan? Dang nhap</a>
+        <a th:href="@{/home}">Ve Home</a>
+    </section>
+</main>
+</body>
+</html>

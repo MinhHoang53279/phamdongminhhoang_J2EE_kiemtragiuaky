@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f8ff;
+            --ink: #1d2433;
+            --muted: #5f6d87;
+            --brand: #007a6d;
+            --brand-soft: #e5faf6;
+            --panel: #ffffff;
+            --line: #d7e1f2;
+            --shadow: 0 18px 40px rgba(24, 43, 79, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                    radial-gradient(circle at 10% 10%, #d4f3ee 0%, transparent 35%),
+                    radial-gradient(circle at 90% 15%, #dce9ff 0%, transparent 32%),
+                    linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 52px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .chip-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            border: 1px solid #cfdcf4;
+            background: #ffffff;
+            color: #1d3f83;
+            padding: 8px 13px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            line-height: 1.15;
+            transition: transform 0.2s ease;
+        }
+
+        .chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .chip.logout {
+            border-color: #f3c5c9;
+            color: #9f2f3d;
+            background: #fff0f1;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .top-links form {
+            margin: 0;
+        }
+
+        .welcome {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #2e466f;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 999px;
+            border: 1px solid #cfdcf4;
+            background: #ffffff;
+            padding: 8px 13px;
+            line-height: 1.15;
+        }
+
+        .welcome strong {
+            color: #123770;
+            font-weight: 800;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-family: "Fraunces", Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            line-height: 1.08;
+            color: #18284a;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .page-pill {
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--brand);
+            background: var(--brand-soft);
+            border: 1px solid #bce9df;
+            white-space: nowrap;
+        }
+
+        .search-panel {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 14px;
+            border: 1px solid #cedbf0;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+        .search-title {
+            margin: 0;
+            font-size: 0.93rem;
+            color: #284778;
+            font-weight: 700;
+        }
+
+        .search-status {
+            margin: 0;
+            color: #4b628c;
+            font-size: 0.84rem;
+            font-weight: 600;
+            min-height: 1.1rem;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+        }
+
+        .search-form input {
+            width: 100%;
+            border: 1px solid #c8d6ef;
+            background: #fcfdff;
+            color: #182f58;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .search-form button,
+        .search-form a {
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .search-form button {
+            background: #1258d2;
+            color: #ffffff;
+            border-color: #0f4cb4;
+        }
+
+        .search-form button.is-loading {
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .search-form a {
+            background: #edf4ff;
+            color: #204589;
+            border-color: #c6d6f4;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .admin-link {
+            text-decoration: none;
+            font-weight: 700;
+            color: #ffffff;
+            background: #1b4f9c;
+            border: 1px solid #163f7d;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .admin-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(22, 63, 125, 0.25);
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .doctor-card {
+            display: grid;
+            grid-template-columns: 96px 1fr;
+            gap: 14px;
+            align-items: start;
+            padding: 14px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            animation: rise 420ms ease both;
+        }
+
+        .doctor-content {
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+
+        .doctor-card:nth-child(2) { animation-delay: 50ms; }
+        .doctor-card:nth-child(3) { animation-delay: 90ms; }
+        .doctor-card:nth-child(4) { animation-delay: 130ms; }
+        .doctor-card:nth-child(5) { animation-delay: 170ms; }
+
+        .doctor-image {
+            width: 96px;
+            height: 96px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid #d5e0f5;
+            background: #f1f5ff;
+        }
+
+        .doctor-name {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #15203a;
+        }
+
+        .doctor-meta {
+            margin: 0;
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            column-gap: 8px;
+            row-gap: 6px;
+        }
+
+        .doctor-meta dt {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .doctor-meta dd {
+            margin: 0;
+            color: #1f2e4f;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .doctor-actions {
+            margin-top: 4px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .book-btn {
+            text-decoration: none;
+            border-radius: 10px;
+            padding: 8px 12px;
+            border: 1px solid #1f8d74;
+            background: #2aa385;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .book-btn.guest {
+            border-color: #c7d8f4;
+            background: #edf4ff;
+            color: #1b4588;
+        }
+
+        .book-hint {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 10px;
+            padding: 8px 12px;
+            border: 1px dashed #d0dcf3;
+            background: #f7faff;
+            color: #55709b;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .flash {
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid transparent;
+        }
+
+        .flash.success {
+            background: #e8fbf0;
+            color: #16734b;
+            border-color: #bdecd5;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #a63a3a;
+            border-color: #f2caca;
+        }
+
+        .empty-state {
+            padding: 36px;
+            text-align: center;
+            color: var(--muted);
+            background: #ffffff;
+            border: 1px dashed #c9d9ef;
+            border-radius: 14px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .pagination a {
+            text-decoration: none;
+            color: #213055;
+            padding: 8px 13px;
+            border-radius: 10px;
+            border: 1px solid #cfdcf4;
+            background: #ffffff;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .pagination a:hover {
+            transform: translateY(-2px);
+            background: #eaf3ff;
+        }
+
+        .pagination a.active {
+            border-color: var(--brand);
+            background: var(--brand);
+            color: #ffffff;
+        }
+
+        .pagination a.disabled {
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-actions {
+                justify-content: flex-start;
+            }
+
+            .doctor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                margin: 32px auto;
+            }
+
+            .doctor-card {
+                grid-template-columns: 72px 1fr;
+                padding: 12px;
+            }
+
+            .doctor-image {
+                width: 72px;
+                height: 72px;
+            }
+
+            .doctor-meta dt,
+            .doctor-meta dd {
+                margin: 0;
+            }
+
+            .doctor-meta {
+                grid-template-columns: 92px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <section class="top-links">
+        <div class="chip-group">
+            <a class="chip" th:href="@{/courses}">Courses</a>
+            <a class="chip" sec:authorize="hasRole('PATIENT')" th:href="@{/my-appointments}">My Appointments</a>
+            <a class="chip" th:href="@{/register}" sec:authorize="isAnonymous()">Dang ky</a>
+            <a class="chip" th:href="@{/login}" sec:authorize="isAnonymous()">Dang nhap</a>
+            <a class="chip" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/doctors}">Quan ly bac si</a>
+        </div>
+        <div class="chip-group" sec:authorize="isAuthenticated()">
+            <span class="welcome">Xin chao, <strong sec:authentication="name"></strong></span>
+            <form th:action="@{/logout}" method="post">
+                <button class="chip logout" type="submit">Dang xuat</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="flash error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <section class="hero">
+        <div>
+            <h1>Clinic Appointment</h1>
+            <p>Danh sach bac si theo chuyen khoa va khoa dieu tri, co tim kiem theo ten va phan trang 5 bac si moi trang.</p>
+        </div>
+        <div class="hero-actions">
+            <span id="pagePill" class="page-pill" th:classappend="${totalPages == 0} ? ' hidden'">
+                Trang <span id="currentPageValue" th:text="${currentPage}"></span> / <span id="totalPagesValue" th:text="${totalPages}"></span>
+            </span>
+        </div>
+    </section>
+
+    <section class="search-panel">
+        <p class="search-title">Tim kiem bac si theo ten</p>
+        <p id="searchStatus" class="search-status" th:text="${#strings.isEmpty(keyword) ? 'Nhap ten bac si de tim kiem nhanh bang Ajax.' : 'Dang loc voi tu khoa: ' + keyword}"></p>
+        <form id="doctorSearchForm" class="search-form" method="get" th:action="@{/home}" th:attr="data-current-page=${currentPage}">
+            <input id="keywordInput" type="text" name="keyword" th:value="${keyword}" placeholder="Nhap ten bac si...">
+            <button id="searchButton" type="submit">Tim kiem</button>
+            <a id="clearFilterBtn" th:href="@{/home}">Xoa loc</a>
+        </form>
+    </section>
+
+    <section id="doctorGrid" class="doctor-grid" th:classappend="${doctorPage.totalElements == 0} ? ' hidden'">
+        <article class="doctor-card" th:each="doctor : ${doctorPage.content}">
+            <img class="doctor-image" th:src="${doctor.image}" th:alt="${doctor.name}">
+            <div class="doctor-content">
+                <h3 class="doctor-name" th:text="${doctor.name}"></h3>
+                <dl class="doctor-meta">
+                    <dt>Chuyen khoa:</dt>
+                    <dd th:text="${doctor.specialty}"></dd>
+                    <dt>Khoa:</dt>
+                    <dd th:text="${doctor.department}"></dd>
+                </dl>
+                <div class="doctor-actions" sec:authorize="hasRole('PATIENT')">
+                    <a class="book-btn" th:href="@{/enroll/doctors/{doctorId}(doctorId=${doctor.id})}">Dat lich</a>
+                </div>
+                <div class="doctor-actions" sec:authorize="isAnonymous()">
+                    <a class="book-btn guest" th:href="@{/login}">Dang nhap de dat</a>
+                </div>
+                <div class="doctor-actions" sec:authorize="isAuthenticated() and !hasRole('PATIENT')">
+                    <span class="book-hint">Chi PATIENT duoc dat lich</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section id="emptyState" class="empty-state" th:classappend="${doctorPage.totalElements > 0} ? ' hidden'">
+        Khong tim thay bac si phu hop.
+    </section>
+
+    <nav id="pagination" class="pagination" th:classappend="${totalPages == 0} ? ' hidden'">
+        <th:block th:if="${totalPages > 0}">
+            <a th:classappend="${currentPage == 1} ? ' disabled'"
+               th:attr="data-page=${currentPage - 1}"
+               th:href="@{/home(page=${currentPage - 1}, keyword=${keyword})}">Truoc</a>
+
+            <a th:each="p : ${#numbers.sequence(1, totalPages)}"
+               th:attr="data-page=${p}"
+               th:href="@{/home(page=${p}, keyword=${keyword})}"
+               th:text="${p}"
+               th:classappend="${p == currentPage} ? ' active'"></a>
+
+            <a th:classappend="${currentPage == totalPages} ? ' disabled'"
+               th:attr="data-page=${currentPage + 1}"
+               th:href="@{/home(page=${currentPage + 1}, keyword=${keyword})}">Sau</a>
+        </th:block>
+    </nav>
+</main>
+<script th:inline="javascript">
+    (() => {
+        const form = document.getElementById('doctorSearchForm');
+        const keywordInput = document.getElementById('keywordInput');
+        const searchButton = document.getElementById('searchButton');
+        const clearFilterBtn = document.getElementById('clearFilterBtn');
+        const statusText = document.getElementById('searchStatus');
+        const doctorGrid = document.getElementById('doctorGrid');
+        const emptyState = document.getElementById('emptyState');
+        const pagination = document.getElementById('pagination');
+        const pagePill = document.getElementById('pagePill');
+        const currentPageValue = document.getElementById('currentPageValue');
+        const totalPagesValue = document.getElementById('totalPagesValue');
+
+        if (!form || !keywordInput || !doctorGrid || !emptyState || !pagination) {
+            return;
+        }
+
+        const canBook = /*[[${#authorization.expression('hasRole(''PATIENT'')')}]]*/ false;
+        const isAuthenticated = /*[[${#authorization.expression('isAuthenticated()')}]]*/ false;
+        const state = {
+            page: Number(form.dataset.currentPage || 1),
+            keyword: keywordInput.value.trim()
+        };
+
+        let debounceTimer = null;
+        let requestToken = 0;
+
+        const escapeHtml = (value) => {
+            if (value == null) {
+                return '';
+            }
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        };
+
+        const buildUrl = (page, keyword) => {
+            const params = new URLSearchParams();
+            if (page > 1) {
+                params.set('page', String(page));
+            }
+            const cleanedKeyword = (keyword || '').trim();
+            if (cleanedKeyword !== '') {
+                params.set('keyword', cleanedKeyword);
+            }
+            const query = params.toString();
+            return query ? `/home?${query}` : '/home';
+        };
+
+        const buildCardHtml = (doctor) => {
+            const doctorName = escapeHtml(doctor.name);
+            const specialty = escapeHtml(doctor.specialty);
+            const department = escapeHtml(doctor.department);
+            const image = doctor.image ? escapeHtml(doctor.image) : '/images/doctor-1.svg';
+
+            let actionHtml = '';
+            if (canBook) {
+                actionHtml = `<div class="doctor-actions"><a class="book-btn" href="/enroll/doctors/${doctor.id}">Dat lich</a></div>`;
+            } else if (isAuthenticated) {
+                actionHtml = '<div class="doctor-actions"><span class="book-hint">Chi PATIENT duoc dat lich</span></div>';
+            } else {
+                actionHtml = '<div class="doctor-actions"><a class="book-btn guest" href="/login">Dang nhap de dat</a></div>';
+            }
+
+            return `
+                <article class="doctor-card">
+                    <img class="doctor-image" src="${image}" alt="${doctorName}">
+                    <div class="doctor-content">
+                        <h3 class="doctor-name">${doctorName}</h3>
+                        <dl class="doctor-meta">
+                            <dt>Chuyen khoa:</dt>
+                            <dd>${specialty}</dd>
+                            <dt>Khoa:</dt>
+                            <dd>${department}</dd>
+                        </dl>
+                        ${actionHtml}
+                    </div>
+                </article>
+            `;
+        };
+
+        const updateStatus = (totalElements, keyword) => {
+            if (!statusText) {
+                return;
+            }
+            const cleanedKeyword = (keyword || '').trim();
+            if (cleanedKeyword === '') {
+                statusText.textContent = `Tong ${totalElements} bac si. Ban co the nhap ten de loc khong can tai lai trang.`;
+                return;
+            }
+            statusText.textContent = `Tim thay ${totalElements} ket qua voi tu khoa "${cleanedKeyword}".`;
+        };
+
+        const renderPagePill = (currentPage, totalPages) => {
+            if (!pagePill || !currentPageValue || !totalPagesValue) {
+                return;
+            }
+            if (totalPages <= 0) {
+                pagePill.classList.add('hidden');
+                return;
+            }
+            pagePill.classList.remove('hidden');
+            currentPageValue.textContent = String(currentPage);
+            totalPagesValue.textContent = String(totalPages);
+        };
+
+        const renderDoctors = (doctors) => {
+            if (!Array.isArray(doctors) || doctors.length === 0) {
+                doctorGrid.innerHTML = '';
+                doctorGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            doctorGrid.innerHTML = doctors.map(buildCardHtml).join('');
+            doctorGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+        };
+
+        const createPageLink = (label, page, disabled, active, keyword) => {
+            const safePage = Math.max(page, 1);
+            const disabledClass = disabled ? ' disabled' : '';
+            const activeClass = active ? ' active' : '';
+            const href = buildUrl(safePage, keyword);
+            return `<a class="${(disabledClass + activeClass).trim()}" data-page="${safePage}" href="${href}">${label}</a>`;
+        };
+
+        const renderPagination = (currentPage, totalPages, keyword) => {
+            if (totalPages <= 0) {
+                pagination.innerHTML = '';
+                pagination.classList.add('hidden');
+                return;
+            }
+
+            const links = [];
+            links.push(createPageLink('Truoc', currentPage - 1, currentPage === 1, false, keyword));
+            for (let i = 1; i <= totalPages; i += 1) {
+                links.push(createPageLink(String(i), i, false, i === currentPage, keyword));
+            }
+            links.push(createPageLink('Sau', currentPage + 1, currentPage === totalPages, false, keyword));
+
+            pagination.innerHTML = links.join('');
+            pagination.classList.remove('hidden');
+        };
+
+        const setLoading = (loading) => {
+            if (!searchButton) {
+                return;
+            }
+            if (loading) {
+                searchButton.classList.add('is-loading');
+                searchButton.textContent = 'Dang tim...';
+                return;
+            }
+            searchButton.classList.remove('is-loading');
+            searchButton.textContent = 'Tim kiem';
+        };
+
+        const fetchDoctors = async (page, keyword) => {
+            const token = ++requestToken;
+            const params = new URLSearchParams({
+                page: String(Math.max(page, 1)),
+                keyword: (keyword || '').trim()
+            });
+
+            setLoading(true);
+
+            try {
+                const response = await fetch(`/api/doctors/search?${params.toString()}`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Search request failed');
+                }
+
+                const payload = await response.json();
+                if (token !== requestToken) {
+                    return;
+                }
+
+                const totalPages = Number(payload.totalPages || 0);
+                const targetPage = totalPages === 0 ? 1 : Math.min(Number(payload.currentPage || 1), totalPages);
+
+                state.page = targetPage;
+                state.keyword = (payload.keyword || '').trim();
+
+                renderDoctors(payload.doctors || []);
+                renderPagination(state.page, totalPages, state.keyword);
+                renderPagePill(state.page, totalPages);
+                updateStatus(Number(payload.totalElements || 0), state.keyword);
+
+                const url = buildUrl(state.page, state.keyword);
+                window.history.replaceState({}, '', url);
+            } catch (error) {
+                if (statusText) {
+                    statusText.textContent = 'Khong the tim kiem luc nay. Vui long thu lai.';
+                }
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const keyword = keywordInput.value.trim();
+            state.keyword = keyword;
+            fetchDoctors(1, keyword);
+        });
+
+        clearFilterBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            keywordInput.value = '';
+            state.keyword = '';
+            fetchDoctors(1, '');
+        });
+
+        pagination.addEventListener('click', (event) => {
+            const target = event.target;
+            if (!(target instanceof HTMLElement)) {
+                return;
+            }
+
+            const link = target.closest('a[data-page]');
+            if (!link) {
+                return;
+            }
+
+            event.preventDefault();
+            if (link.classList.contains('disabled')) {
+                return;
+            }
+
+            const nextPage = Number(link.dataset.page || 1);
+            fetchDoctors(nextPage, state.keyword);
+        });
+
+        keywordInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const keyword = keywordInput.value.trim();
+                if (keyword === state.keyword) {
+                    return;
+                }
+                state.keyword = keyword;
+                fetchDoctors(1, keyword);
+            }, 380);
+        });
+
+        updateStatus(/*[[${doctorPage.totalElements}]]*/ 0, state.keyword);
+    })();
+</script>
+</body>
+</html>
